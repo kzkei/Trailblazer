@@ -606,10 +606,21 @@ function pngResponse(bytes) {
   });
 }
 
-async function openspaceFrame(request, url) {
+// The page's canvas is 1146 x 902, so its PNG is at most about 4.2 MB (raw RGBA plus PNG overhead).
+const FRAME_MAX = 5_000_000;
+async function openspaceFrame(request, url, env) {
   if (request.method === 'POST' && url.pathname === '/api/openspace/frame.png') {
+    // Rate limit (wrangler.toml OPENSPACE_LIMIT) and size check before the body is read, so a script cannot spend the
+    // Worker's request allowance or memory on uploads.
+    const ip = request.headers.get('CF-Connecting-IP') ?? 'local';
+    if (env.OPENSPACE_LIMIT && !(await env.OPENSPACE_LIMIT.limit({ key: `openspace:${ip}` })).success)
+      return json({ error: 'too many pictures sent, wait a minute', retry_after: 60 }, 429, { 'Retry-After': '60' });
+    if (Number(request.headers.get('Content-Length')) > FRAME_MAX) {
+      await request.body?.cancel(); // discard the upload instead of reading it; an unread body can stall the connection
+      return json({ error: 'image is too large' }, 413);
+    }
     const bytes = new Uint8Array(await request.arrayBuffer());
-    if (bytes.length < 8 || bytes.length > 12_000_000) return json({ error: 'image is empty or too large' }, 400);
+    if (bytes.length < 8 || bytes.length > FRAME_MAX) return json({ error: 'image is empty or too large' }, 400);
     latestFrame = { id: Date.now().toString(36), bytes };
     return json({ url: `${url.origin}/api/openspace/frames/${latestFrame.id}.png` });
   }
@@ -686,7 +697,7 @@ export default {
       catch (e) { console.error(e); return json({ error: 'catalogue unavailable', reason: 'store is not answering' }, 503, { 'Cache-Control': 'no-store' }); }
     }
     if (url.pathname === '/api/openspace/frame.png' || url.pathname.startsWith('/api/openspace/frames/')) {
-      return openspaceFrame(request, url);
+      return openspaceFrame(request, url, env);
     }
     const route = { '/api/images': images, '/api/gaia': gaia, '/api/known': known }[url.pathname];
     if (!route) return json({ error: 'not found' }, 404);

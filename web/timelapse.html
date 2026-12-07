@@ -1791,6 +1791,7 @@ async function showInOpenSpace() {
   try {
     const blob = await new Promise(resolve => shot.toBlob(resolve, 'image/png'));
     const up = await fetch('/api/openspace/frame.png', { method: 'POST', body: blob });
+    if (up.status === 429) { osBtn.disabled = false; osStatus('Too many pictures sent. Wait a minute, then try again.', true); return; }
     if (up.ok) image = (await up.json()).url || image;
   } catch { /* OpenSpace keeps the previous picture if this page cannot store a new one. */ }
   const script = `openspace.action.triggerAction("os.spherex.ShowPatch", { Ra = ${m.ra}, Dec = ${m.dec}, Time = "${when}", FovArcmin = ${state.fov}, Detector = "${det}", Image = "${image}" })`;

@@ -80,3 +80,11 @@ simple = { limit = 10, period = 60 }
 name = "CANDIDATES_LIMIT"
 namespace_id = "1002"
 simple = { limit = 5, period = 60 }
+
+# Rate limit for POST /api/openspace/frame.png ("Show in OpenSpace"): 10 pictures a minute per IP, so a script cannot
+# spend the Worker's request allowance on uploads. Pictures stored in R2 later go under openspace/ in comet-hunt-oldsky,
+# where a lifecycle rule (openspace-1d) deletes them after a day.
+[[ratelimits]]
+name = "OPENSPACE_LIMIT"
+namespace_id = "1006"
+simple = { limit = 10, period = 60 }
