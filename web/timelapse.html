@@ -1769,7 +1769,13 @@ function osStatus(text, fade) {
     osNote = setTimeout(() => { osMsg.textContent = ''; osMsg.classList.remove('fade'); }, 600);
   }, 4000);
 }
+// OpenSpace loads the picture from this page's own server, so it only works with a local copy of Trailblazer.
+const OS_LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 async function showInOpenSpace() {
+  if (!OS_LOCAL) {
+    alert('Show in OpenSpace only works with a local copy of Trailblazer.\n\nTo set one up, follow the "OpenSpace Integration" steps on the GitHub page:\nhttps://github.com/kzkei/Trailblazer');
+    return;
+  }
   const m = state.m, f = m && m.frames[state.i];
   if (!f) return;
   const when = Number.isFinite(f.mjd) ? new Date((f.mjd - 40587) * 864e5).toISOString().slice(0, 19) : `${f.start}T12:00:00`;
