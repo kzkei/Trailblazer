@@ -22,23 +22,49 @@ npm run dev
 
 `npm run dev` applies the database migrations to a local D1 database and starts one Cloudflare Worker that serves both the site (`web/`) and the API (`/api/*`). Once the migration is complete, the web app will be available at http://localhost:8787.
 
-## OpenSpace Intergration 
+## OpenSpace Integration
 
 When a patch of sky is selected and is being viewed, the sky image can be exported and viewed in OpenSpace.
 
-### Setup
+### Setup (Windows)
 
 1. Ensure that v0.22.1 of OpenSpace is installed from https://www.openspaceproject.com/install/download.html or other official sources. 
 
-2. Copy the file `openspace/spherex.asset` into your OpenSpace folder at `data/assets/spherex` and `openspace/spherex.profile` into  `data/profiles`
+2. Create the folder `spherex` under `data/assets/scene/`. Next, copy the Trailblazer repo file `openspace/spherex.asset` into your newly created folder at `data/assets/scene/spherex` and then `openspace/spherex.profile` into `user/data/profiles`
 
-3. Launch the SphereX profile within the OpenSpace Launcher (`bin/OpenSpace.exe`) with a local instance of Trailblazer running on port 8787.
+3. Launch the SPHEREx user profile within the OpenSpace Launcher (`bin/OpenSpace.exe`) with a local instance of Trailblazer running on port 8787.
 
-4. Select a patch of sky in Trailblazer and view the image in OpenSpace projected by the SphereX telescope by clicking on the "Show in OpenSpace" button on the viewing page.
+4. Select a patch of sky in Trailblazer and view the image in OpenSpace projected by the SPHEREx telescope by clicking on the "Show in OpenSpace" button on the patch viewing page.
 
-### OpenSpace Features
+### OpenSpace SPHEREx Features
 
+The SPHEREx asset adds the telescope to OpenSpace so you can see where it was looking during any given capture. When you click "Show in OpenSpace" in the Trailblazer patch viewer, OpenSpace sets its clock to that capture's time and aims a beam from SPHEREx at the capture's Right Ascension and Declination. The Trailblazer image appears at the far end of the beam, sized to the capture's field of view
 
+- Before a capture is shown
+
+SPHEREx appears on its orbit around Earth with its label, orbit trail and beam. Nothing has been selected yet, so the beam points at a placeholder direction (RA 0°, Dec 0°) and means nothing until a capture is opened
+
+- Actions
+
+These are under the `SPHEREx` group in the OpenSpace action list
+
+- **Show SPHEREx patch** runs when you click "Show in OpenSpace." It pauses the clock, sets it to the capture's timestamp, aims the beam at the capture's RA/Dec, resizes the patch field of view and image to the capture, loads the Trailblazer image, and anchors the view on SPHEREx with the patch as the aim
+- **Focus SPHEREx patch** (manual) flies the camera just in front of SPHEREx, looking down the beam at the image the way the exposure was taken: north up, east to the left. The default flight time for this action is 10 seconds
+- **Toggle SPHEREx beam** (manual) shows or hides the beam as a whole: the image and both field-of-view outlines. The spacecraft label and orbit trail stay
+
+- Scene menu items
+
+Open the Scene menu (bottom-left button or Windows > Scene) and search for SPHEREx. Each item is toggleable:
+
+- **SPHEREx**: the spacecraft label (model underway)
+- **SPHEREx Detector Field of View** (blue): the field of view of one SPHEREx detector, which is about 3.5 degrees on a side
+- **SPHEREx Patch Field of View** (orange): the area covered by the Trailblazer patch
+- **SPHEREx Image**: the Trailblazer image at the end of the beam
+- **SPHEREx Trail** (blue): SPHEREx's orbit around Earth
+
+- Accuracy
+
+The beam direction and image come from the capture's RA/Dec, so they are accurate for any capture. SPHEREx's position along its orbit comes from current public orbit data (CelesTrak, refreshed daily). That data is most accurate near today's date, so for older captures the spacecraft may appear in the wrong place on its orbit, though the beam still points at the right patch
 
 ## How it is built
 
