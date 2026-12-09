@@ -30,11 +30,21 @@ When a patch of sky is selected and is being viewed, the sky image can be export
 
 1. Ensure that v0.22.1 of OpenSpace is installed from https://www.openspaceproject.com/install/download.html or other official sources. 
 
-2. Create the folder `spherex` under `data/assets/scene/`. Next, copy the Trailblazer repo file `openspace/spherex.asset` into your newly created folder at `data/assets/scene/spherex` and then `openspace/spherex.profile` into `user/data/profiles`
+2. Create the folder `spherex` under `data/assets/scene/`. Next, copy the Trailblazer repo file `openspace/spherex.asset` into your newly created folder at `data/assets/scene/spherex` and then `openspace/windows/spherex.profile` into `user/data/profiles`
 
 3. Launch the SPHEREx user profile within the OpenSpace Launcher (`bin/OpenSpace.exe`) with a local instance of Trailblazer running on port 8787.
 
 4. Select a patch of sky in Trailblazer and view the image in OpenSpace projected by the SPHEREx telescope by clicking on the "Show in OpenSpace" button on the patch viewing page.
+
+### Setup (MacOS)
+
+1. Ensure that the MacOS OpenSpace port (dmg) and lgpl sources (tar) are installed from the assets section listed in https://github.com/dpentecost/openspace-mac-port/releases/tag/v0.7.0.337 (or later) and drag the three .app files into the Applications folder
+
+2. Open Finder > Go > Go to Folder and enter `~/Library/Application Support/OpenSpace/user/data`. In the assets folder, create the `scene` folder and open it, then create the `spherex` folder and copy the `spherex.asset` into it. Next, in the profiles folder, copy the Mac `spherex.profile` from `openspace/mac/spherex.profile` into it
+
+3. Launch the SPHEREx user profile within the OpenSpace Launcher from Applications > OpenSpace.app with a local instance of Trailblazer running on port 8787
+
+4. Select or Search for a patch of sky in Trailblazer and view the image in OpenSpace projected by the SPHEREx telescope by clicking on the "Show in OpenSpace" button on the patch viewing page
 
 ### OpenSpace SPHEREx Features
 
