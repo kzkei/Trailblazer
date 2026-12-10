@@ -10,18 +10,6 @@ Live site: https://trailblazer.nasaspaceapp.workers.dev
 
 Original Repository: https://github.com/hkafle3/Trailblazer
 
-
-## Run it
-
-Needs Node 20 or newer.
-
-```bash
-npm install
-npm run dev
-```
-
-`npm run dev` applies the database migrations to a local D1 database and starts one Cloudflare Worker that serves both the site (`web/`) and the API (`/api/*`). Once the migration is complete, the web app will be available at http://localhost:8787.
-
 ## OpenSpace Integration
 
 When a patch of sky is selected and is being viewed, the sky image can be exported and viewed in OpenSpace.
@@ -45,6 +33,17 @@ When a patch of sky is selected and is being viewed, the sky image can be export
 3. Launch the SPHEREx user profile within the OpenSpace Launcher from Applications > OpenSpace.app with a local instance of Trailblazer running on port 8787
 
 4. Select or Search for a patch of sky in Trailblazer and view the image in OpenSpace projected by the SPHEREx telescope by clicking on the "Show in OpenSpace" button on the patch viewing page
+
+## Run it
+
+Needs Node 20 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run dev` applies the database migrations to a local D1 database and starts one Cloudflare Worker that serves both the site (`web/`) and the API (`/api/*`). Once the migration is complete, the web app will be available at http://localhost:8787.
 
 ### OpenSpace SPHEREx Features
 
