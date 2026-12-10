@@ -1,12 +1,12 @@
 # Trailblazer
 
-Live site: https://trailblazer.nasaspaceapp.workers.dev
-
 ![Trailblazer Explore: the whole SPHEREx sky as a flat map with comets, deep fields and a timeline](docs/explore.jpg)
 
 Trailblazer is a public web tool for NASA Space Apps 2026 Hackathon (challenge: "Planet X and SPHEREx"). It lets anyone explore real infrared photos from NASA's SPHEREx telescope, find the dots that move between photos (comets, asteroids, nearby cold stars).
 
 In order to polish some of the features for public use without altering the submission for the Hackathon, changes are made on this forked repository instead. The readme is also simplified to help user setup their own local instance. Please refer back to the original repository readme for full project details and descriptions.
+
+Live site: https://trailblazer.nasaspaceapp.workers.dev
 
 Original Repository: https://github.com/hkafle3/Trailblazer
 
